@@ -104,7 +104,7 @@ const members = [
     img: "images/members/Donghyeon.jpg",
     mascotImg: "images/mascot/tonyoni.jpg",   // 吉祥物照片
     pos: "50% 0%",
-    info:   { 本名: "이동현(李東玹)", 生日: "2007.03.13", 國籍: "韓國", 擔當: "忙內、Vocal", MBTI: "Iddd" },
+    info:   { 本名: "이동현(李東玹)", 生日: "2007.03.13", 國籍: "韓國", 擔當: "忙內、Vocal", MBTI: "INFP" },
     career: ["SBS 選秀節目《LOUD》出身", "2025.01.20 以 KickFlip 出道"],
     mascot: {
       官方吉祥物: "Tonyoni",
