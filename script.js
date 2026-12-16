@@ -283,3 +283,8 @@ if (videoModal) {
   videoModal.addEventListener("click", e => { if (e.target === videoModal) closeVideo(); });   // 點黑色背景關閉
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeVideo(); });
 }
+/* ---------- 底部導覽列：標出目前所在頁面 ---------- */
+const currentPage = location.pathname.split("/").pop() || "index.html";
+document.querySelectorAll(".tabbar a").forEach(a => {
+  a.classList.toggle("is-active", a.getAttribute("href") === currentPage);
+});

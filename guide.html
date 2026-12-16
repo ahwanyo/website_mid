@@ -9,31 +9,31 @@
   <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;700;900&family=Space+Mono:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="desktop.css">
 </head>
 <body>
   <div class="page page--guide">
 
     <!-- ===== Header + 主視覺 ===== -->
     <header class="header">
-      <a href="index.html" class="header__logo"><img src="images/Logo.png" alt="KickFlip logo"></a>
+      <a href="index.html" class="header__logo"><img src="images/logo.png" alt="KickFlip logo"></a>
       <nav class="header__nav">
-        <a href="https://kickflip.jype.com" target="_blank" class="btn-pixel">商店</a>
         <button class="btn-pixel" data-menu-open>選單</button>
       </nav>
     </header>
 
-  <section class="guide-hero">
-    <img class="guide-hero__photo" src="images/hero.JPG" alt="KickFlip 團體照">
-    <h1 class="guide-hero__title">
-      <span class="guide-hero__en">GUIDE</span>
-      <span class="guide-hero__zh">入坑指南</span>
-    </h1>
-  </section>
+    <section class="guide-hero">
+      <img class="guide-hero__photo" src="images/hero.jpg" alt="KickFlip 團體照">
+      <h1 class="guide-hero__title">
+        <span class="guide-hero__en">GUIDE</span>
+        <span class="guide-hero__zh">入坑指南</span>
+      </h1>
+    </section>
 
     <!-- ===== 內容區（左右兩條直式跑馬燈） ===== -->
     <main class="guide-body">
-      <div class="vmq vmq--left" aria-hidden="true"><div class="marquee__track">KickFlip</div></div>
-      <div class="vmq vmq--right" aria-hidden="true"><div class="marquee__track">WeFlip</div></div>
+      <div class="vmq vmq--left" aria-hidden="true"><div class="marquee__track">Kick Flip</div></div>
+      <div class="vmq vmq--right" aria-hidden="true"><div class="marquee__track">Kick Flip</div></div>
 
       <!-- 大播放器：點下面的影片會在這裡播 -->
       <div class="player" id="player">
@@ -44,6 +44,24 @@
 
       <!-- 影片分類：內容由 guide.js 產生 -->
       <div id="videoSections"></div>
+
+      <!-- 留言板：內容由 guestbook.js 產生 -->
+      <section class="v-section guestbook" id="guestbook">
+        <h2 class="v-section__title">留言板</h2>
+        <p class="guestbook__hint">分享你的入坑故事，或推薦想讓大家看的影片！</p>
+        <form class="guestbook__form" id="gbForm" autocomplete="off">
+          <p class="guestbook__label">選一個頭像</p>
+          <div class="guestbook__avatars" id="gbAvatars" role="radiogroup" aria-label="選擇頭像"></div>
+          <input class="guestbook__name" id="gbName" type="text" maxlength="12" placeholder="暱稱（最多 12 字）" required>
+          <textarea class="guestbook__text" id="gbText" maxlength="120" rows="3" placeholder="想說的話…（最多 120 字）" required></textarea>
+          <div class="guestbook__row">
+            <span class="guestbook__count" id="gbCount">0 / 120</span>
+            <button class="btn-pixel guestbook__send" type="submit">送出</button>
+          </div>
+          <p class="guestbook__msg" id="gbMsg" role="status"></p>
+        </form>
+        <ul class="guestbook__list" id="gbList"></ul>
+      </section>
     </main>
 
     <!-- ===== Footer ===== -->
@@ -68,14 +86,20 @@
       <svg viewBox="0 0 100 20"><path d="M0 10 H92 M84 3 L94 10 L84 17"/></svg>
     </button>
     <nav class="menu__list">
+      <a href="index.html">首頁</a>
       <a href="members.html">團員</a>
       <a href="music.html">音樂作品</a>
       <a href="guide.html">入坑指南</a>
+      <a href="game.html">遊戲</a>
       <a href="https://kickflip.jype.com" target="_blank">官網・美術照</a>
+      <a href="https://app.fans/shop/kickflip" target="_blank">商店</a>
     </nav>
   </div>
 
   <script src="script.js"></script>
   <script src="guide.js"></script>
+  <script type="module" src="guestbook.js"></script>
+  <script src="arrow-skate.js"></script>
+  <script src="bgm.js"></script>
 </body>
 </html>

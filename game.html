@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>KickFlip｜滑板小遊戲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Fredoka:wght@600&family=Noto+Sans+TC:wght@400;700;900&family=Space+Mono:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+  <!-- 手機直向時：請轉橫向 -->
+  <div class="rotate-tip" id="rotateTip">
+    <div class="rotate-tip__phone"></div>
+    <p>請把手機轉成橫向</p>
+    <small>Rotate your phone</small>
+  </div>
+
+  <main class="game" id="game">
+    <a href="index.html" class="game__back">← 回首頁</a>
+
+    <!-- 畫面 -->
+    <div class="stage" id="stage">
+      <canvas id="canvas" width="901" height="327"></canvas>
+
+      <!-- 分數：左邊 = 最高分、右邊 = 目前分數 -->
+      <div class="hud" id="hud" hidden>
+        <span class="hud__item"><img src="game/ui/hi_icon.png" alt="最高分"><b id="best">00000</b></span>
+        <span class="hud__item"><img src="game/ui/now_icon.png" alt="目前分數"><b id="score">00000</b></span>
+      </div>
+
+      <!-- 選角畫面 -->
+      <section class="overlay overlay--select" id="selectScreen">
+        <h1 class="title"><span>KICKFLIP</span> SKATE RUN</h1>
+        <div class="pick">
+          <button class="pick__arrow" data-dir="-1" aria-label="上一位">&lt;</button>
+          <!-- 3D 角色：由 select3d.js 放進去；讀不到時顯示 2D 圖片 -->
+          <div class="viewer" id="viewer">
+            <img class="viewer__fallback" id="viewerFallback" src="game/characters/A/run.png" alt="角色">
+          </div>
+          <button class="pick__arrow" data-dir="1" aria-label="下一位">&gt;</button>
+        </div>
+        <div class="chars" id="chars">
+          <button class="char is-active" data-char="A">岡本佳樹</button>
+          <button class="char" data-char="B">主汪</button>
+          <button class="char" data-char="C">啟訓</button>
+        </div>
+        <button class="btn" id="startBtn">START</button>
+        <p class="hint">遊戲中：空白鍵 / ↑ / 點畫面 = 跳（按一次小跳、連按兩次大跳）　｜　拖曳角色可轉動</p>
+      </section>
+
+      <!-- 結束畫面 -->
+      <section class="overlay overlay--over" id="overScreen" hidden>
+        <img class="gameover" src="game/ui/gameover.png" alt="GAME OVER">
+        <div class="row">
+          <button class="btn btn--small" id="retryBtn">再玩一次</button>
+          <button class="btn btn--small btn--ghost" id="changeBtn">換角色</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 3D 角色用的 three.js（從網路載入，需要連網） -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script src="game.js"></script>
+  <script type="module" src="select3d.js"></script>
+  <script src="bgm.js"></script>
+</body>
+</html>

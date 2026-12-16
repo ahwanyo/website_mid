@@ -1,0 +1,132 @@
+/* ===== KickFlip 滑板小遊戲 ===== */
+:root {
+  --green: #7cff4f;
+  --green-dark: #1d4a12;
+  --card-bg: #0f1f14;
+  --font-zh: "Noto Sans TC", sans-serif;
+  --font-mono: "Space Mono", monospace;
+  --font-num: "Fredoka", "Space Mono", sans-serif;
+  --font-pixel: "DotGothic16", "Noto Sans TC", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #000; color: #fff; font-family: var(--font-zh); overflow: hidden; -webkit-tap-highlight-color: transparent; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+.game { position: relative; height: 100%; display: flex; align-items: center; justify-content: center; }
+.game__back {
+  position: absolute; top: 12px; left: 14px; z-index: 20;
+  font-family: var(--font-pixel); font-size: 16px; color: var(--green); text-decoration: none;
+  background: #000; padding: 2px 10px;
+}
+
+/* 畫面容器：維持 901:327 比例，盡量放大 */
+.stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 901 / 327));
+  aspect-ratio: 901 / 327;
+  background: #fff;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+#canvas { width: 100%; height: 100%; display: block; image-rendering: auto; }
+
+/* 分數（所有尺寸用 --u 跟著畫面縮放：1 --u = 原設計稿 1px） */
+.stage { --u: min(calc(100vw / 901), calc(100vh / 327)); }
+.hud[hidden] { display: none; }
+.hud {
+  position: absolute; top: calc(var(--u) * 2); right: calc(var(--u) * 14);
+  display: flex; gap: calc(var(--u) * 12);
+  pointer-events: none;
+}
+.hud__item { display: flex; align-items: center; }
+.hud__item img { width: calc(var(--u) * 46); height: calc(var(--u) * 46); display: block; }
+.hud b {
+  font-family: var(--font-num); font-weight: 600;
+  font-size: calc(var(--u) * 30); letter-spacing: .02em;
+  color: #32a73f; margin-left: calc(var(--u) * 2);
+  min-width: calc(var(--u) * 84); text-align: left;
+}
+
+/* 覆蓋畫面 */
+.overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  background: rgba(0, 0, 0, .82);
+  gap: calc(var(--u) * 6);
+}
+.overlay[hidden] { display: none; }
+.title { font-family: var(--font-mono); font-style: italic; font-weight: 700; font-size: calc(var(--u) * 32); letter-spacing: .04em; line-height: 1.1; }
+.title span { color: var(--green); }
+
+/* 選角：左右箭頭 + 3D 檢視器 */
+.pick { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 26); }
+.pick__arrow {
+  font-family: var(--font-pixel); font-size: calc(var(--u) * 44); color: var(--green);
+  width: calc(var(--u) * 50); height: calc(var(--u) * 80); line-height: 1;
+}
+.pick__arrow:hover { color: #fff; }
+.viewer {
+  position: relative;
+  width: calc(var(--u) * 250); height: calc(var(--u) * 150);
+  touch-action: none; cursor: grab;
+}
+.viewer:active { cursor: grabbing; }
+.viewer__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.viewer__fallback {
+  position: absolute; inset: 0; margin: auto; height: 100%; width: auto; max-width: 100%;
+  object-fit: contain; pointer-events: none;
+}
+.viewer.is-3d .viewer__fallback { display: none; }
+
+/* 角色名稱分頁 */
+.chars { display: flex; gap: calc(var(--u) * 10); }
+.char {
+  padding: calc(var(--u) * 3) calc(var(--u) * 16);
+  background: var(--card-bg);
+  border: 2px solid #2d5a20;
+  font-family: var(--font-zh); font-weight: 700; font-size: calc(var(--u) * 16); color: #9fcf8f;
+  transition: border-color .15s;
+}
+.char:hover { border-color: var(--green); }
+.char.is-active { border-color: var(--green); background: #16301a; color: var(--green); }
+
+/* 按鈕 */
+.btn {
+  min-width: calc(var(--u) * 150);
+  padding: calc(var(--u) * 5) calc(var(--u) * 18);
+  background: var(--green); color: #000;
+  font-family: var(--font-mono); font-weight: 700; font-size: calc(var(--u) * 20);
+  border-top: 3px solid #fff;
+}
+.btn:active { transform: translateY(2px); }
+.btn--ghost { background: #000; color: var(--green); border: 2px solid var(--green); }
+.row { display: flex; gap: 12px; }
+.hint { font-family: var(--font-pixel); font-size: calc(var(--u) * 12); color: #888; }
+
+/* GAME OVER：不蓋黑底，直接壓在地面上 */
+.overlay--over { background: none; justify-content: flex-end; padding-bottom: calc(var(--u) * 14); gap: calc(var(--u) * 8); }
+.gameover { width: calc(var(--u) * 386); height: auto; display: block; }
+.btn--small { min-width: 0; padding: calc(var(--u) * 4) calc(var(--u) * 16); font-size: calc(var(--u) * 17); }
+
+/* 手機直向：請轉橫向 */
+.rotate-tip { display: none; }
+@media (orientation: portrait) and (max-width: 900px) {
+  .rotate-tip {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: #000; color: #fff; font-family: var(--font-pixel); font-size: 20px; text-align: center;
+  }
+  .rotate-tip small { font-family: var(--font-mono); font-size: 12px; color: #888; }
+  .rotate-tip__phone {
+    width: 54px; height: 92px; border: 4px solid var(--green); border-radius: 10px;
+    animation: rot 2s ease-in-out infinite;
+  }
+  .game { display: none; }
+}
+@keyframes rot { 0%, 25% { transform: rotate(0); } 60%, 100% { transform: rotate(-90deg); } }
+
+/* 手機橫向（高度很矮）：縮小一些 */
+@media (max-height: 420px) {
+  .game__back { top: 6px; left: 10px; font-size: 13px; }
+}

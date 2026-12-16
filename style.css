@@ -433,3 +433,50 @@ body {
   letter-spacing: .05em;
   color: var(--white);
 }
+/* ---------- 底部導覽列 ---------- */
+body { padding-bottom: 100px; }   /* 留空間，頁尾才不會被導覽列擋住 */
+
+.tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  z-index: 90;                    /* 在內容上面，但在選單、影片視窗下面 */
+  display: flex;
+  gap: 4px;
+  width: min(calc(100% - 32px), 420px);
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, .55);
+  backdrop-filter: blur(16px) saturate(1.4);         /* 毛玻璃 */
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); /* iPhone 需要這行 */
+  border: 1px solid rgba(255, 255, 255, .15);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .35);
+}
+.tabbar a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0;
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: .1em;
+  color: rgba(255, 255, 255, .7);
+  transition: background .25s, color .25s;
+}
+.tabbar svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tabbar a:active { transform: scale(.94); }
+.tabbar a.is-active {             /* 目前所在的頁面 */
+  background: rgba(124, 255, 79, .18);
+  color: var(--green);
+}

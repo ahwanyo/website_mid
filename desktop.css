@@ -1,0 +1,306 @@
+/* =========================================
+   KickFlip 電腦版排版 — desktop.css
+   放在每一頁所有 CSS 的「最後面」載入。
+   三種版型（兩個斷點）：
+     手機   0 ~ 767px   → style.css 等（手機版，這個檔案不套用）
+     平板   768 ~ 1199px → 本檔第一段 + 最下面的「平板微調」
+     電腦   1200px 以上  → 只套用本檔第一段
+   ========================================= */
+
+@media (min-width: 768px) {
+
+  /* ---------- 全站共用 ---------- */
+  :root {
+    --page-w: 100%;                                  /* 頁面撐滿整個視窗 */
+    --side: max(6vw, calc((100% - 1120px) / 2));     /* 內容左右留白：內容最寬約 1120px */
+  }
+
+  /* 左上 LOGO 與右上選單：固定在左右兩側留白處，往下滑也不消失 */
+  .header,
+  .page--dark .header,
+  .page--music .header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    width: 100%;
+    max-width: none;
+    padding: 20px 32px;
+    pointer-events: none;
+  }
+  .header .header__logo,
+  .header .header__nav { pointer-events: auto; }
+  .page--dark { padding-top: 240px; }   /* 跑馬燈放在固定的 LOGO 下方，不會被蓋到 */
+  .header__logo img { height: 200px; }
+  .header__nav { gap: 18px; }
+  .header .btn-pixel { font-size: 22px; padding: 4px 28px 6px; }
+
+  .marquee { padding: 12px 0; font-size: 22px; }
+  .marquee__track span { margin-right: 28px; }
+
+  .section { padding: 36px var(--side) 40px; }
+  .section-title { height: 132px; margin-bottom: 8px; }
+  .section-title__en { font-size: 64px; }
+  .section-title__zh { top: 32px; left: 96px; font-size: 64px; }
+
+  /* 電腦版不顯示底部導覽列 */
+  .tabbar { display: none; }
+  body { padding-bottom: 0; }
+
+  /* 選單 */
+  .menu__list { gap: 52px; font-size: 34px; }
+
+  /* Footer：左邊資訊、右邊社群 icon */
+  .footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding: 44px var(--side) 48px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .footer__social { gap: 18px; margin: 0; }
+  .footer__social img { width: 26px; height: 26px; }
+
+  /* ---------- 首頁 ---------- */
+  .hero { height: clamp(560px, 78vh, 820px); }
+  .hero__photo { width: 62%; object-position: center 30%; }   /* 55% = 照片往上移多少：越大，上面空白裁越多、臉越往上離開綠色波浪 */
+  .hero__blob { height: 210px; }
+  .hero__logo { width: 22%; max-width: 360px; top: auto; bottom: -140px; margin-top: 0; }   /* 放在照片下方，不擋臉 */
+  .hero + .marquee { margin-top: 70px; }
+
+  /* 團隊介紹：維持手機版的順序（標題、文字、按鈕一排），只是放寬寬度 */
+  #about .about__text { max-width: 1040px; margin: 8px auto 22px; text-align: justify; font-size: 16px; line-height: 1.8; }   /* 1040px = 下面成員照片列的寬度 */
+  #about .about__links {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;                 /* 12px = 成員照片之間的間距，兩邊才對得齊 */
+    max-width: 1040px;         /* 1040px = 成員照片列的寬度（4 張） */
+    width: 100%;
+    margin: 0 auto;
+  }
+  #about .about__links .btn-pixel {
+    width: 100%;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 12px;
+    font-size: 17px;
+  }
+
+  /* 成員介紹：一次顯示 4 位 */
+  .section--members { padding-left: 0; padding-right: 0; }
+  .section--members .section-title { margin-left: var(--side); }
+  .member-slider { gap: 24px; margin-top: 30px; }
+  .member-slider__arrow { flex: 0 0 48px; font-size: 48px; }
+  .member-row { flex: 0 1 1040px; }
+  .member-thumb { flex: 0 0 calc((100% - 36px) / 4); }   /* 36px = 間距 12px × 3 */
+  .member-thumb__name { font-size: 16px; padding: 40px 14px 12px; }
+  .arrow-link--label { margin: 36px var(--side) 0 auto; font-size: 18px; }
+  .arrow-link--label svg { width: 140px; }
+
+  /* 首頁的黑膠 */
+  .section--music { padding-left: 0; padding-right: 0; }
+  .section--music .section-title { margin-left: var(--side); }
+  .music { height: 400px; padding: 0 var(--side); justify-content: center; gap: 140px; }   /* gap = 箭頭和唱片的距離，越小箭頭越靠近唱片 */
+  .vinyl { width: 460px; height: 460px; }
+  .vinyl__play { width: 80px; height: 80px; }
+  .icon-play { border-left-width: 36px; border-top-width: 22px; border-bottom-width: 22px; }
+  .music__arrow { font-size: 56px; }
+  .music__title { margin-top: 100px; font-size: 22px; }
+  .music__date { font-size: 14px; }
+
+  /* ---------- 成員頁 ---------- */
+  .profile {
+    display: grid;
+    grid-template-columns: minmax(0, 580px) 500px;   /* 左欄 580px、右邊照片卡 500px */
+    column-gap: 64px;                                 /* 兩邊的距離 */
+    align-items: start;
+    justify-content: center;                          /* 整體置中，左右留白一樣多 */
+    max-width: none;
+    margin: 0;
+    padding: 60px 5vw 90px;
+  }
+  .tab { padding: 10px 0; font-size: 18px; }
+  .tab span { right: 18px; }
+  .profile__tabs { gap: 8px; }
+  /* 左欄高度 = 照片卡高度：成員名單固定貼在照片卡的下緣 */
+  .profile .profile__side {
+    height: 0; min-height: 100%;                      /* 不撐高這一列，高度完全跟著照片卡 */
+    align-self: stretch;
+  }
+  .profile .profile__panel {
+    flex: 1 1 0; min-height: 0; height: auto;
+    margin-top: 20px; font-size: 16px; line-height: 1.7;
+    overflow-y: auto; padding-right: 8px;             /* 文字太多時，資料區自己捲動 */
+    scrollbar-width: thin; scrollbar-color: var(--green) transparent;
+  }
+  .profile .panel-info { gap: 6px 10px; }
+  .profile .profile__names { margin-top: 12px; font-size: 15px; line-height: 1.55; }
+  .card { padding: 20px 20px 16px; }
+  .card__photo { aspect-ratio: 1 / 1.3; }            /* 照片卡變高 → 左邊資料區才有空間放文字 */
+  .card__name { padding-top: 22px; font-size: 24px; }
+
+  /* ---------- 音樂作品頁 ---------- */
+  .music-top { padding-top: 110px; padding-bottom: 70px; }   /* padding-top 越小，唱片整體越往上 */
+  .disc-stage { height: 460px; margin-top: 30px; }
+  .disc { --size: 460px; }
+  .disc[data-off="-1"] { transform: translateX(-540px) scale(.78); }
+  .disc[data-off="1"]  { transform: translateX(540px)  scale(.78); }
+  .disc[data-off="-2"], .disc[data-off="-3"] { transform: translateX(-980px) scale(.6); }
+  .disc[data-off="2"],  .disc[data-off="3"]  { transform: translateX(980px)  scale(.6); }
+  .disc-play { width: 90px; height: 90px; }
+  .disc-play__icon { margin-left: 10px; border-left-width: 44px; border-top-width: 28px; border-bottom-width: 28px; }
+  .disc-stage.is-playing .disc-play__icon { width: 38px; height: 52px; border-left-width: 13px; border-right-width: 13px; }
+  .disc-arrow { font-size: 68px; }
+  .disc-arrow--prev { left: var(--side); }
+  .disc-arrow--next { right: var(--side); }
+  .mq-rows { margin-top: -64px; }
+  .mq { font-size: 30px; }
+  .mq .marquee__track span { margin-right: 36px; }
+  .disc-caption { margin-top: 26px; font-size: 18px; }
+
+  /* NEW RELEASE：左邊大標、右邊曲目 */
+  .new {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 64px;
+    padding: 70px var(--side) 0;
+  }
+  .new__title { margin: 0; font-size: 96px; line-height: 1; }
+  .tracks { margin: 0; gap: 14px; }
+  .track { height: 66px; gap: 22px; padding: 0 22px 0 12px; }
+  .track__thumb { flex-basis: 46px; width: 46px; height: 46px; }
+  .track__name { font-size: 17px; }
+  .track__time { font-size: 14px; }
+
+  /* 發行內容：一次看到 5 張 */
+  .release { padding: 60px 0 90px; }
+  .release__title { margin-left: var(--side); font-size: 64px; }
+  .release__row { height: 440px; margin-top: 30px; }
+  .rel-item { --w: 220px; }
+  .rel-item p { margin-top: 14px; font-size: 14px; }
+  .rel-item__yt { bottom: 12px; font-size: 12px; padding: 4px 12px; }
+  .rel-item[data-off="-1"] { transform: translateX(-300px) scale(.86); }
+  .rel-item[data-off="1"]  { transform: translateX(300px)  scale(.86); }
+  .rel-item[data-off="0"]  { transform: translateY(80px) scale(1.12); }
+  .rel-item[data-off="-2"],
+  .rel-item[data-off="2"] { opacity: .55; pointer-events: auto; }
+  .rel-item[data-off="-2"] { transform: translateX(-560px) scale(.72); }
+  .rel-item[data-off="2"]  { transform: translateX(560px)  scale(.72); }
+  .rel-item[data-off="-2"] img,
+  .rel-item[data-off="2"] img { filter: brightness(.4) grayscale(.6); }
+  .rel-item[data-off="-2"] p,
+  .rel-item[data-off="2"] p { color: #666; }
+  .rel-item[data-off="-3"] { transform: translateX(-800px) scale(.6); }
+  .rel-item[data-off="3"]  { transform: translateX(800px)  scale(.6); }
+
+  /* ---------- 入坑指南 ---------- */
+  .guide-hero { aspect-ratio: auto; height: clamp(420px, 58vh, 640px); }
+  .guide-hero__en { font-size: 64px; }
+  .guide-hero__zh { margin-top: -32px; font-size: 92px; }
+  .guide-body { padding: 64px max(10vw, calc((100% - 1040px) / 2)) 90px; }
+  .vmq { width: 52px; font-size: 24px; }
+  .vmq--left  { left: 2vw; }
+  .vmq--right { right: 2vw; }
+  .player__title { margin-top: 12px; font-size: 15px; }
+  .v-section { margin-top: 56px; }
+  .v-section__title { margin-bottom: 18px; font-size: 64px; }
+  .v-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .v-card__title { margin: 10px 10px 0; font-size: 13px; }
+  .v-card__time { font-size: 12px; padding: 2px 6px; }
+  .v-card__arrow { width: 80px; margin: auto 10px 10px auto; }
+}
+
+/* =========================================
+   平板微調：只有 768 ~ 1199px 才套用
+   （把上面的電腦版縮小一點，避免擠、避免切到）
+   ========================================= */
+@media (min-width: 768px) and (max-width: 1199px) {
+  :root { --side: 4vw; }
+
+  .header, .page--dark .header, .page--music .header { padding: 14px 20px; }
+  .header__logo img { height: 120px; }
+  .header .btn-pixel { font-size: 18px; padding: 3px 20px 5px; }
+  .page--dark { padding-top: 150px; }
+  .marquee { font-size: 18px; }
+
+  .section { padding: 28px var(--side) 32px; }
+  .section-title { height: 100px; }
+  .section-title__en { font-size: 48px; }
+  .section-title__zh { top: 24px; left: 72px; font-size: 48px; }
+  .menu__list { gap: 40px; font-size: 28px; }
+  .footer { padding: 32px var(--side) 36px; font-size: 13px; }
+
+  /* 首頁 */
+  .hero { height: clamp(460px, 60vh, 620px); }
+  .hero__photo { width: 72%; }
+  .hero__blob { height: 150px; }
+  .hero__logo { width: 30%; bottom: -90px; }
+  .hero + .marquee { margin-top: 56px; }
+  #about .about__text { max-width: 100%; font-size: 15px; }
+  #about .about__links { max-width: 100%; gap: 10px; }
+  #about .about__links .btn-pixel { font-size: 15px; min-height: 42px; }
+  .member-slider { gap: 12px; }
+  .member-slider__arrow { flex: 0 0 32px; font-size: 36px; }
+  .member-row { flex: 1 1 0; min-width: 0; }
+  .member-thumb { flex: 0 0 calc((100% - 36px) / 4); }
+  .member-thumb__name { font-size: 13px; padding: 28px 10px 8px; }
+  .arrow-link--label { margin-top: 28px; font-size: 16px; }
+  .arrow-link--label svg { width: 110px; }
+  .music { height: 320px; gap: 48px; }
+  .vinyl { width: 340px; height: 340px; }
+  .vinyl__play { width: 64px; height: 64px; }
+  .music__arrow { font-size: 44px; }
+  .music__title { margin-top: 70px; font-size: 18px; }
+
+  /* 成員頁：左右兩欄一起縮，不會超出畫面 */
+  .profile {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    column-gap: 32px;
+    padding: 40px 4vw 70px;
+  }
+  .profile .profile__panel { font-size: 15px; }
+  .card { padding: 16px 16px 12px; }
+  .card__name { font-size: 20px; }
+
+  /* 音樂作品頁 */
+  .music-top { padding-top: 90px; padding-bottom: 50px; }
+  .disc-stage { height: 360px; }
+  .disc { --size: 360px; }
+  .disc[data-off="-1"] { transform: translateX(-400px) scale(.78); }
+  .disc[data-off="1"]  { transform: translateX(400px)  scale(.78); }
+  .disc[data-off="-2"], .disc[data-off="-3"] { transform: translateX(-720px) scale(.6); }
+  .disc[data-off="2"],  .disc[data-off="3"]  { transform: translateX(720px)  scale(.6); }
+  .disc-play { width: 72px; height: 72px; }
+  .disc-arrow { font-size: 52px; }
+  .mq-rows { margin-top: -48px; }
+  .mq { font-size: 24px; }
+  .disc-caption { font-size: 16px; }
+  .new { column-gap: 32px; padding-top: 50px; }
+  .new__title { font-size: 60px; }
+  .tracks { min-width: 0; }
+  .track { height: 58px; gap: 14px; padding: 0 16px 0 10px; }
+  .track__name { font-size: 15px; }
+  .release { padding: 44px 0 70px; }
+  .release__title { font-size: 48px; }
+  .release__row { height: 380px; }
+  .rel-item { --w: 180px; }
+  .rel-item[data-off="-1"] { transform: translateX(-250px) scale(.86); }
+  .rel-item[data-off="1"]  { transform: translateX(250px)  scale(.86); }
+  .rel-item[data-off="-2"] { transform: translateX(-460px) scale(.72); }
+  .rel-item[data-off="2"]  { transform: translateX(460px)  scale(.72); }
+  .rel-item[data-off="-3"] { transform: translateX(-650px) scale(.6); }
+  .rel-item[data-off="3"]  { transform: translateX(650px)  scale(.6); }
+
+  /* 入坑指南：卡片改 3 欄 */
+  .guide-hero { height: clamp(360px, 48vh, 520px); }
+  .guide-hero__en { font-size: 48px; }
+  .guide-hero__zh { margin-top: -24px; font-size: 68px; }
+  .guide-body { padding: 48px max(8vw, 60px) 70px; }
+  .vmq { width: 40px; font-size: 20px; }
+  .v-section__title { font-size: 48px; }
+  .v-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
